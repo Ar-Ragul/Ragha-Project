@@ -39,7 +39,7 @@ export const ARCHIVE_WORKS = [
     id: 'tokyo-summit',
     tag: 'Corporate',
     title: 'Zenith Tech Summit',
-    image: 'https://images.unsplash.com/photo-1540575861501-7ad0582371f3?auto=format&fit=crop&q=80&w=1200',
+    image: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=1200',
     stats: { guests: '2,500', location: 'Tokyo', duration: '4 Days' }
   },
   {

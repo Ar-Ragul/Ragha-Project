@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { PlanningAssistant } from './components/PlanningAssistant';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { ExperienceArchive } from './components/ExperienceArchive';
+import { TourShowcase } from './components/TourShowcase';
 
 const App: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -18,6 +19,7 @@ const App: React.FC = () => {
   const [planningDefaults, setPlanningDefaults] = useState<{ category?: string; vision?: string }>({});
   const [isArchiveOpen, setIsArchiveOpen] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [selectedTourTitle, setSelectedTourTitle] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,6 +45,9 @@ const App: React.FC = () => {
   const openArchive = () => setIsArchiveOpen(true);
   const closeArchive = () => setIsArchiveOpen(false);
 
+  const openTour = (title: string) => setSelectedTourTitle(title);
+  const closeTour = () => setSelectedTourTitle(null);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -67,7 +72,10 @@ const App: React.FC = () => {
           <SelectedWorks onProjectClick={openProject} onSeeAllClick={openArchive} />
         </section>
         <section id="travel">
-          <Travel onPlanTour={(tour) => openPlanning('Curated Travel', `I am interested in planning the ${tour}.`)} />
+          <Travel 
+            onViewTour={openTour}
+            onPlanTour={(tour) => openPlanning('Curated Travel', `I am interested in planning the ${tour}.`)} 
+          />
         </section>
         <section id="contact">
           <FinalCTA onOpenPlanning={() => openPlanning()} />
@@ -87,6 +95,14 @@ const App: React.FC = () => {
         onSelectProject={(id) => {
           closeArchive();
           openProject(id);
+        }}
+      />
+      <TourShowcase 
+        tourTitle={selectedTourTitle} 
+        onClose={closeTour} 
+        onPlan={(title) => {
+          closeTour();
+          openPlanning('Curated Travel', `I am interested in planning the ${title}.`);
         }}
       />
     </div>
