@@ -3,9 +3,10 @@ import React from 'react';
 
 interface HeaderProps {
   isScrolled: boolean;
+  onOpenPlanning: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ isScrolled }) => {
+export const Header: React.FC<HeaderProps> = ({ isScrolled, onOpenPlanning }) => {
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -52,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({ isScrolled }) => {
         </nav>
 
         <button 
-          onClick={() => scrollTo('contact')}
+          onClick={onOpenPlanning}
           className="bg-black text-white px-8 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-zinc-800 transition-all"
         >
           Contact Us

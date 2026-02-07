@@ -16,7 +16,11 @@ const TOURS = [
   }
 ];
 
-export const Travel: React.FC = () => {
+interface TravelProps {
+  onPlanTour: (tourTitle: string) => void;
+}
+
+export const Travel: React.FC<TravelProps> = ({ onPlanTour }) => {
   return (
     <section className="py-40 bg-zinc-50 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-8 md:px-12">
@@ -40,11 +44,14 @@ export const Travel: React.FC = () => {
               key={tour.title} 
               className={`flex flex-col lg:flex-row items-center gap-20 ${index % 2 === 0 ? 'lg:flex-row-reverse' : ''}`}
             >
-              <div className="flex-1 w-full group overflow-hidden rounded-[30px] shadow-3xl bg-zinc-200">
+              <div 
+                className="flex-1 w-full group overflow-hidden rounded-[30px] shadow-3xl bg-zinc-200 cursor-pointer"
+                onClick={() => onPlanTour(tour.title)}
+              >
                 <img 
                   src={tour.image} 
                   alt={tour.title}
-                  className="w-full aspect-[16/10] object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out cursor-pointer scale-105 hover:scale-100"
+                  className="w-full aspect-[16/10] object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out scale-105 group-hover:scale-100"
                 />
               </div>
               <div className="w-full lg:w-[400px]">
@@ -58,10 +65,13 @@ export const Travel: React.FC = () => {
                   {tour.description}
                 </p>
                 <div className="flex items-center gap-10">
-                  <a href="#" className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest group border-b border-black pb-1">
+                  <button 
+                    onClick={() => onPlanTour(tour.title)}
+                    className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest group border-b border-black pb-1 hover:text-zinc-500 hover:border-zinc-500 transition-all"
+                  >
                     Plan Your Tour
                     <span className="material-symbols-outlined !text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -72,7 +82,10 @@ export const Travel: React.FC = () => {
           <div className="bg-white p-20 rounded-[40px] shadow-sm border border-zinc-100 max-w-4xl mx-auto">
             <h4 className="text-2xl font-bold tracking-tighter mb-6 italic">Looking for a destination not listed?</h4>
             <p className="text-zinc-500 mb-10 font-medium">Our travel concierges specialize in the impossible. From remote desert sanctuaries to private island takeovers, we curate the world for you.</p>
-            <button className="bg-black text-white px-12 py-5 rounded-full text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-zinc-800 transition-all">
+            <button 
+              onClick={() => onPlanTour('Custom Travel Curation')}
+              className="bg-black text-white px-12 py-5 rounded-full text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-zinc-800 transition-all shadow-xl"
+            >
               Inquire About Custom Tours
             </button>
           </div>

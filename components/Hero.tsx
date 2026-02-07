@@ -1,7 +1,12 @@
 
 import React from 'react';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenPlanning: () => void;
+  onViewWork: () => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onOpenPlanning, onViewWork }) => {
   return (
     <section className="pt-40 pb-32 bg-white">
       <div className="max-w-[1440px] mx-auto px-8 md:px-12">
@@ -13,21 +18,27 @@ export const Hero: React.FC = () => {
             <h1 className="text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] mb-12">
               Events<br/>Redefined.
             </h1>
-            <p className="text-zinc-500 text-lg leading-relaxed mb-12 max-w-sm">
+            <p className="text-zinc-500 text-lg leading-relaxed mb-12 max-w-sm font-medium">
               We orchestrate high-profile experiences with surgical precision and artistic vision for the world's most discerning clients.
             </p>
             <div className="flex items-center gap-10">
-              <button className="bg-black text-white px-10 py-5 rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-zinc-800 transition-all shadow-xl">
+              <button 
+                onClick={onOpenPlanning}
+                className="bg-black text-white px-10 py-5 rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-zinc-800 transition-all shadow-xl"
+              >
                 Start Planning
               </button>
-              <a href="#" className="text-[11px] font-bold uppercase tracking-widest border-b border-black pb-1 hover:text-zinc-500 hover:border-zinc-500 transition-all">
+              <button 
+                onClick={onViewWork}
+                className="text-[11px] font-bold uppercase tracking-widest border-b border-black pb-1 hover:text-zinc-500 hover:border-zinc-500 transition-all"
+              >
                 View Work
-              </a>
+              </button>
             </div>
           </div>
 
           <div className="relative">
-            <div className="aspect-[1/1] rounded-[40px] overflow-hidden shadow-2xl group">
+            <div className="aspect-[1/1] rounded-[40px] overflow-hidden shadow-2xl group cursor-pointer" onClick={onViewWork}>
               <img 
                 alt="Luxury Event Setup" 
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out scale-105 group-hover:scale-100" 
